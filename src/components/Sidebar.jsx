@@ -1,267 +1,308 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { Menu, Layout, Button } from 'antd';
 import {
-  Plus,
-  Folder,
-  Settings2,
-  ShoppingCart,
-  Zap,
-  User,
-  Calendar,
-  RefreshCw,
-  Link2,
-  Puzzle,
-  Users,
-  CreditCard,
-  Settings,
-  ChevronLeft,
-  ChevronRight,
-  Crown,
-} from 'lucide-react';
+  PlusOutlined,
+  FolderOutlined,
+  SettingOutlined,
+  ShoppingCartOutlined,
+  ThunderboltOutlined,
+  UserOutlined,
+  CalendarOutlined,
+  SyncOutlined,
+  LinkOutlined,
+  AppstoreOutlined,
+  TeamOutlined,
+  CreditCardOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  CrownOutlined,
+} from '@ant-design/icons';
+
+const { Sider } = Layout;
 
 const Sidebar = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const [expandedMenu, setExpandedMenu] = useState('automation');
+  const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
 
   const menuItems = [
     {
-      icon: Plus,
-      label: 'Tạo Hồ Sơ',
-      path: '/create-profile',
-      isActive: false,
+      key: '/create-profile',
+      icon: <PlusOutlined />,
+      label: <Link to="/create-profile">Tạo Hồ Sơ</Link>,
     },
     {
-      icon: Folder,
-      label: 'Hồ Sơ',
-      path: '/profiles',
-      isActive: false,
+      key: '/profiles',
+      icon: <FolderOutlined />,
+      label: <Link to="/profiles">Hồ Sơ</Link>,
     },
     {
-      icon: Settings2,
-      label: 'Quản lý proxy',
-      path: '/proxy-management',
-      isActive: false,
+      key: '/proxy-management',
+      icon: <SettingOutlined />,
+      label: <Link to="/proxy-management">Quản lý proxy</Link>,
     },
     {
-      icon: ShoppingCart,
-      label: 'Cửa Hàng',
-      path: '/store',
-      isActive: false,
+      key: '/store',
+      icon: <ShoppingCartOutlined />,
+      label: <Link to="/store">Cửa Hàng</Link>,
     },
     {
-      icon: Zap,
+      key: '/automation',
+      icon: <ThunderboltOutlined />,
       label: 'Tự Động Hóa',
-      path: '/automation',
-      isActive:
-        location.pathname.startsWith('/automation') ||
-        location.pathname === '/',
-      hasSubmenu: true,
-      isExpanded: expandedMenu === 'automation',
-      submenu: [
+      children: [
         {
-          label: 'Ứng Dụng',
-          path: '/',
-          isActive: location.pathname === '/',
+          key: '/',
+          label: <Link to="/">Ứng Dụng</Link>,
         },
         {
-          label: 'Lần Chạy',
-          path: '/automation/runs',
-          isActive: location.pathname === '/automation/runs',
+          key: '/automation/runs',
+          label: <Link to="/automation/runs">Lần Chạy</Link>,
         },
         {
-          label: 'Nhiệm Vụ',
-          path: '/automation/tasks',
-          isActive: location.pathname === '/automation/tasks',
+          key: '/automation/tasks',
+          label: <Link to="/automation/tasks">Nhiệm Vụ</Link>,
         },
       ],
     },
     {
-      icon: User,
-      label: 'Quản lý tài khoản',
-      path: '/account-management',
-      isActive: false,
+      key: '/account-management',
+      icon: <UserOutlined />,
+      label: <Link to="/account-management">Quản lý tài khoản</Link>,
     },
     {
-      icon: Calendar,
-      label: 'Lịch Trình',
-      path: '/schedule',
-      isActive: false,
+      key: '/schedule',
+      icon: <CalendarOutlined />,
+      label: <Link to="/schedule">Lịch Trình</Link>,
     },
     {
-      icon: RefreshCw,
-      label: 'Đồng Bộ Hóa',
-      path: '/synchronization',
-      isActive: false,
+      key: '/synchronization',
+      icon: <SyncOutlined />,
+      label: <Link to="/synchronization">Đồng Bộ Hóa</Link>,
     },
     {
-      icon: Link2,
-      label: 'Liên Kết',
-      path: '/links',
-      isActive: false,
+      key: '/links',
+      icon: <LinkOutlined />,
+      label: <Link to="/links">Liên Kết</Link>,
     },
     {
-      icon: Puzzle,
-      label: 'Tiện Ích Mở Rộng',
-      path: '/extensions',
-      isActive: false,
+      key: '/extensions',
+      icon: <AppstoreOutlined />,
+      label: <Link to="/extensions">Tiện Ích Mở Rộng</Link>,
     },
     {
-      icon: Users,
-      label: 'Thành Viên Nhóm',
-      path: '/team-members',
-      isActive: false,
+      key: '/team-members',
+      icon: <TeamOutlined />,
+      label: <Link to="/team-members">Thành Viên Nhóm</Link>,
     },
     {
-      icon: CreditCard,
-      label: 'Thanh Toán',
-      path: '/payment',
-      isActive: false,
+      key: '/payment',
+      icon: <CreditCardOutlined />,
+      label: <Link to="/payment">Thanh Toán</Link>,
     },
     {
-      icon: Settings,
-      label: 'Cài Đặt',
-      path: '/settings',
-      isActive: false,
+      key: '/settings',
+      icon: <SettingOutlined />,
+      label: <Link to="/settings">Cài Đặt</Link>,
     },
   ];
 
-  const toggleMenu = menuKey => {
-    setExpandedMenu(expandedMenu === menuKey ? null : menuKey);
+  // Determine selected keys and open keys based on current path
+  const getSelectedKeys = () => {
+    return [location.pathname];
+  };
+
+  const getOpenKeys = () => {
+    if (
+      location.pathname.startsWith('/automation') ||
+      location.pathname === '/'
+    ) {
+      return ['/automation'];
+    }
+    return [];
   };
 
   return (
-    <div
-      className={`bg-gradient-to-b from-slate-50 to-white border-r border-slate-200 transition-all duration-300 ease-in-out h-screen flex flex-col shadow-sm ${isCollapsed ? 'w-20' : 'w-72'}`}
+    <Sider
+      collapsible
+      collapsed={collapsed}
+      onCollapse={setCollapsed}
+      width={280}
+      collapsedWidth={80}
+      trigger={null}
+      style={{
+        background: 'linear-gradient(to bottom, #f8fafc, #ffffff)',
+        borderRight: '1px solid #e2e8f0',
+      }}
     >
       {/* Header */}
-      <div className="p-5 border-b border-slate-200/80 relative">
-        <div className="flex items-center space-x-3 overflow-hidden">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30 transition-transform hover:scale-105">
-            <span className="text-white font-bold text-base">G</span>
+      <div
+        style={{
+          padding: '20px',
+          borderBottom: '1px solid #e2e8f0',
+          position: 'relative',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div
+            style={{
+              width: '40px',
+              height: '40px',
+              background: 'linear-gradient(135deg, #1890ff, #096dd9)',
+              borderRadius: '12px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 4px 12px rgba(24, 144, 255, 0.3)',
+            }}
+          >
+            <span
+              style={{
+                color: 'white',
+                fontWeight: 'bold',
+                fontSize: '16px',
+              }}
+            >
+              G
+            </span>
           </div>
-          {!isCollapsed && (
-            <span className="font-bold text-xl text-slate-800 tracking-tight transition-opacity">
+          {!collapsed && (
+            <span
+              style={{
+                fontWeight: 'bold',
+                fontSize: '20px',
+                color: '#1e293b',
+              }}
+            >
               Genlogin
             </span>
           )}
         </div>
 
-        {/* Toggle Button - Position like in image */}
-        <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-white border border-slate-200 rounded-full flex items-center justify-center hover:bg-slate-50 transition-all duration-200 shadow-sm z-10"
-          aria-label={isCollapsed ? 'Mở rộng' : 'Thu gọn'}
-        >
-          {isCollapsed ? (
-            <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-          ) : (
-            <ChevronLeft className="w-3.5 h-3.5 text-slate-600" />
-          )}
-        </button>
+        {/* Toggle Button */}
+        <Button
+          type="text"
+          icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+          onClick={() => setCollapsed(!collapsed)}
+          style={{
+            position: 'absolute',
+            right: '-12px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            width: '24px',
+            height: '24px',
+            borderRadius: '50%',
+            background: 'white',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+            zIndex: 10,
+            padding: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        />
       </div>
 
-      {/* Menu Items */}
-      <nav className="flex-1 p-3 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
-        <div className="space-y-1">
-          {menuItems.map((item, index) => (
-            <div key={index} className="relative">
-              {item.hasSubmenu ? (
-                <div>
-                  <button
-                    onClick={() => toggleMenu('automation')}
-                    className={`w-full group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
-                      item.isActive
-                        ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    <span className="mr-3 transition-colors duration-200">
-                      <item.icon className="w-5 h-5" />
-                    </span>
-                    {!isCollapsed && (
-                      <>
-                        <span className="flex-1 text-left">{item.label}</span>
-                        <svg
-                          className={`w-4 h-4 transition-transform duration-300 ${item.isExpanded ? 'rotate-90' : ''}`}
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 5l7 7-7 7"
-                          />
-                        </svg>
-                      </>
-                    )}
-                  </button>
+      {/* Menu */}
+      <Menu
+        mode="inline"
+        selectedKeys={getSelectedKeys()}
+        defaultOpenKeys={getOpenKeys()}
+        items={menuItems}
+        style={{
+          background: 'transparent',
+          border: 'none',
+          padding: '12px',
+        }}
+      />
 
-                  {/* Submenu */}
-                  {!isCollapsed && item.isExpanded && item.submenu && (
-                    <div className="ml-8 mt-1 space-y-1 animate-in slide-in-from-top-1 duration-200">
-                      {item.submenu.map((subItem, subIndex) => (
-                        <Link
-                          key={subIndex}
-                          to={subItem.path}
-                          className={`group flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 relative ${
-                            subItem.isActive
-                              ? 'bg-blue-600 text-white'
-                              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                          }`}
-                        >
-                          <span className="relative z-10">{subItem.label}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  to={item.path}
-                  className={`group flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 relative ${
-                    item.isActive
-                      ? 'bg-blue-50 text-blue-600'
-                      : 'text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  <span className="mr-3 transition-colors duration-200">
-                    <item.icon className="w-5 h-5" />
-                  </span>
-                  {!isCollapsed && (
-                    <span className="flex-1 relative z-10">{item.label}</span>
-                  )}
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-      </nav>
-
-      
-      {/* {!isCollapsed && (
-        <div className="p-4 border-t border-slate-200/80 mt-auto">
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 text-center border border-blue-100 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.02] cursor-pointer group">
-            <div className="flex items-center justify-center mb-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-500 rounded-lg flex items-center justify-center shadow-md group-hover:rotate-12 transition-transform duration-300">
-                <Crown className="w-4 h-4 text-white" />
+      {/* Footer - Upgrade Card */}
+      {/* {!collapsed && (
+        <div
+          style={{
+            padding: '16px',
+            borderTop: '1px solid #e2e8f0',
+            marginTop: 'auto',
+          }}
+        >
+          <div
+            style={{
+              background: 'linear-gradient(135deg, #eff6ff, #dbeafe)',
+              borderRadius: '12px',
+              padding: '16px',
+              textAlign: 'center',
+              border: '1px solid #bfdbfe',
+              cursor: 'pointer',
+              transition: 'all 0.3s',
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.boxShadow =
+                '0 4px 12px rgba(59, 130, 246, 0.15)';
+              e.currentTarget.style.transform = 'scale(1.02)';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.boxShadow = 'none';
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+          >
+            <div
+              style={{
+                marginBottom: '8px',
+                display: 'flex',
+                justifyContent: 'center',
+              }}
+            >
+              <div
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  background: 'linear-gradient(135deg, #fbbf24, #f59e0b)',
+                  borderRadius: '8px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: '0 2px 8px rgba(251, 191, 36, 0.4)',
+                }}
+              >
+                <CrownOutlined style={{ color: 'white', fontSize: '16px' }} />
               </div>
             </div>
-            <div className="text-sm font-semibold text-blue-700 mb-1">
+            <div
+              style={{
+                fontSize: '14px',
+                fontWeight: '600',
+                color: '#1d4ed8',
+                marginBottom: '4px',
+              }}
+            >
               Free Plan
             </div>
-            <div className="text-xs text-blue-600 mb-3">
+            <div
+              style={{
+                fontSize: '12px',
+                color: '#2563eb',
+                marginBottom: '12px',
+              }}
+            >
               Nâng cấp để có thêm tính năng
             </div>
-            <button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm font-medium py-2 px-4 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-md hover:shadow-lg active:scale-95">
+            <Button
+              type="primary"
+              block
+              style={{
+                background: 'linear-gradient(135deg, #1890ff, #096dd9)',
+                border: 'none',
+                fontWeight: '500',
+                height: '36px',
+              }}
+            >
               Nâng cấp ngay
-            </button>
+            </Button>
           </div>
         </div>
       )} */}
-    </div>
+    </Sider>
   );
 };
 
